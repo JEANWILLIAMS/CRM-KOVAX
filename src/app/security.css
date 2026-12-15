@@ -1,0 +1,31 @@
+/* Paleta oficial KOVAX: Manual de Marca, página 3. */
+:root{
+  --bg:#f7f6f1;--surface:#fff;--surface-2:#f2f1e9;--border:#dfdcce;--border-strong:#c9c6b9;
+  --text:#303b44;--text-2:#52616a;--text-3:#69767d;
+  --brand:#508563;--brand-strong:#39684b;--brand-soft:#e9f1eb;--brand-ink:#fff;
+  --nav-bg:#303b44;--nav-text:#f3f4ef;--nav-muted:#c5d0ce;--nav-hover:#40515a;--nav-active:#486356;
+  --ok:#39684b;--ok-soft:#e9f1eb;
+  --coral:#508563;--coral-deep:#39684b;--coral-soft:#e9f1eb;--sage:#303b44;--sage-dark:#303b44;
+  --cream:#f7f6f1;--line:#dfdcce;--ink:#303b44;--muted:#69767d;--canvas:#f7f6f1;--blue:#39684b;--navy:#303b44;
+}
+/* Marca y seguridad de la cuenta */
+.global-sidebar .nav-brand img{background:#508563;border-radius:8px}
+.global-sidebar .nav-brand img{width:38px;height:38px;object-fit:contain;flex:none}
+.mobile-brand img{width:28px;height:28px;object-fit:contain;border-radius:5px}
+.login-brand-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.login-card .login-logo{width:220px;max-height:142px;object-fit:contain;margin:0 auto;border-radius:12px}
+.login-help{font-size:13px;line-height:1.5;color:var(--text-2);text-align:left}
+.login-card .login-back{display:block;width:auto;margin:12px auto 0;padding:4px;background:none;color:var(--brand-strong);font-size:13px}
+.mfa-settings{max-width:780px;margin-top:18px}
+.mfa-settings h2{margin:2px 0 10px}
+.mfa-settings p{line-height:1.5;color:var(--text-2)}
+.mfa-settings form{display:grid;gap:12px;max-width:420px}
+.mfa-settings label{display:grid;gap:7px;font-size:13px;font-weight:600}
+.mfa-settings input{border:1px solid var(--border-strong);border-radius:9px;padding:10px 12px;font:inherit}
+.mfa-settings form button{justify-self:start}
+.mfa-qr{width:220px;height:220px;background:#fff;padding:8px;border:1px solid var(--border);border-radius:12px}
+.mfa-status{display:inline-block;padding:5px 10px;border-radius:20px;background:var(--ok-soft);color:var(--ok);font-weight:700;font-size:13px}
+.mfa-recovery{margin-top:16px;padding:16px;border:1px solid var(--warn);border-radius:12px;background:var(--warn-soft)}
+.mfa-recovery ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;list-style:none}
+.mfa-recovery code{user-select:all}
+@media(max-width:560px){.mfa-recovery ul{grid-template-columns:1fr}}

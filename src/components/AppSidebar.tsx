@@ -46,10 +46,10 @@ export default function AppSidebar() {
   const agentText = !live ? "Comprobando agente…" : !live.agent.ok ? "IA sin configurar" : live.agent.scope === "TEST" ? "IA en modo prueba" : "IA apagada";
   const agentTone = !live ? "" : !live.agent.ok ? "is-error" : live.agent.scope === "TEST" ? "is-test" : "is-off";
   return <>
-    <header className="mobile-bar"><button className="icon-btn" aria-label="Abrir menú" aria-expanded={open} onClick={() => setOpen(true)}><Icon name="menu" /></button><a href="/" className="mobile-brand">{BRAND.name}</a>{live?.waiting ? <a className="mobile-alert" href="/">{live.waiting} esperando</a> : <span />}</header>
+    <header className="mobile-bar"><button className="icon-btn" aria-label="Abrir menú" aria-expanded={open} onClick={() => setOpen(true)}><Icon name="menu" /></button><a href="/" className="mobile-brand"><img src="/brand/kovax-logo.png" alt="" />{BRAND.name}</a>{live?.waiting ? <a className="mobile-alert" href="/">{live.waiting} esperando</a> : <span />}</header>
     {open && <div className="nav-scrim" onClick={() => setOpen(false)} />}
     <nav className={`global-sidebar ${open ? "is-open" : ""}`} aria-label="Navegación principal">
-      <div className="nav-brand"><a href="/" aria-label={`${BRAND.name}, ir a conversaciones`}><span><b>{BRAND.name}</b><small>{BRAND.product} · {BRAND.tagline}</small></span></a><button className="icon-btn nav-close" aria-label="Cerrar menú" onClick={() => setOpen(false)}><Icon name="close" /></button></div>
+      <div className="nav-brand"><a href="/" aria-label={`${BRAND.name}, ir a conversaciones`}><img src="/brand/kovax-logo.png" alt="" /><span><b>{BRAND.name}</b><small>{BRAND.product} · {BRAND.tagline}</small></span></a><button className="icon-btn nav-close" aria-label="Cerrar menú" onClick={() => setOpen(false)}><Icon name="close" /></button></div>
       <div className="nav-scroll">
         {sections.map((section) => {
           const items = section.items.filter((item) => !item.admin || isAdmin);
@@ -68,3 +68,5 @@ export default function AppSidebar() {
     </nav>
   </>;
 }
+
+\n

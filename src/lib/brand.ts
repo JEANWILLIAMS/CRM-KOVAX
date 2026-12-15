@@ -1,7 +1,7 @@
 // Personaliza aquí el nombre de tu negocio: es el único lugar del nombre visible del CRM (menú, login, título).
 export const BRAND = {
-  name: "Mi Negocio",
-  product: "Mi CRM",
+  name: "KOVAX Consultores",
+  product: "CRM",
   tagline: "WhatsApp + IA",
 } as const;
 

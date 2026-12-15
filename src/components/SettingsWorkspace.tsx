@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import AppSidebar from "@/components/AppSidebar";
+import MfaSettings from "@/components/MfaSettings";
 
 type User = { id: string; name: string; email: string; role: "ADMIN" | "ADVISOR"; active: boolean; createdAt: string };
 type Settings = { user: { name: string; email: string; role: "ADMIN" | "ADVISOR" }; connections: Record<string, boolean> };
@@ -18,6 +19,7 @@ export default function SettingsWorkspace() {
   async function logout() { await fetch("/api/auth/logout", { method: "POST" }); window.location.assign("/login"); }
   return <main className="app-shell"><AppSidebar/><section className="crm-page settings-page"><header className="module-head"><div><p>ADMINISTRACIÓN</p><h1>Configuración</h1><span>Cuenta, conexiones y acceso del equipo al CRM.</span></div><button className="primary-button" onClick={() => void logout()}>Cerrar sesión</button></header>
     {settings && <section className="settings-grid"><article className="settings-card"><p>USUARIO ACTIVO</p><h2>{settings.user.name}</h2><span>{settings.user.email}</span><b>{settings.user.role === "ADMIN" ? "Administrador" : "Asesor"}</b></article><article className="settings-card"><p>CONEXIONES</p>{Object.entries(settings.connections).map(([key, online]) => <div className="connection-row" key={key}><span>{labels[key]}</span><b className={online ? "ok" : "pending"}>{online ? "Configurado" : "Pendiente"}</b></div>)}</article></section>}
+    <MfaSettings />
     {isAdmin && <section className="settings-users"><header><div><p>USUARIOS DEL CRM</p><h2>Equipo y permisos</h2><span>Los asesores solo podrán ver las conversaciones que les asignes.</span></div></header><div className="settings-user-layout"><form className="user-form" onSubmit={create}><h3>Agregar usuario</h3><label>Nombre<input value={form.name} maxLength={100} onChange={e => setForm({ ...form, name: e.target.value })} required/></label><label>Correo<input type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required/></label><label>Contraseña temporal<input type="password" value={form.password} minLength={10} onChange={e => setForm({ ...form, password: e.target.value })} required/></label><label>Rol<select value={form.role} onChange={e => setForm({ ...form, role: e.target.value })}><option value="ADVISOR">Asesor</option><option value="ADMIN">Administrador</option></select></label><button className="primary-button">Crear usuario</button></form><div className="users-list">{users.map(user => <article key={user.id}><div><b>{user.name}</b><span>{user.email} · {user.role === "ADMIN" ? "Administrador" : "Asesor"}</span></div><button onClick={() => void toggle(user)} className={user.active ? "secondary-button" : "primary-button"}>{user.active ? "Desactivar" : "Activar"}</button></article>)}{!users.length && <p>Aún no hay usuarios registrados.</p>}</div></div></section>}
     {notice && <p className="contact-feedback" role="status">{notice}</p>}{error && <p className="send-error" role="alert">{error}</p>}</section></main>;
 }
