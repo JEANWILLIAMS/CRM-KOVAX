@@ -9,7 +9,11 @@ export async function middleware(request: NextRequest) {
   if (PUBLIC_PATHS.some((path) => pathname.startsWith(path))) return NextResponse.next();
   const token = request.cookies.get("crm_session")?.value;
   if (!token || !process.env.AUTH_SECRET) return NextResponse.redirect(new URL("/login", request.url));
-  try { await jwtVerify(token, secret()); return NextResponse.next(); }
+  try {
+    const { payload } = await jwtVerify(token, secret());
+    if (typeof payload.authVersion !== "number") throw new Error("Sesión anterior");
+    return NextResponse.next();
+  }
   catch {
     const response = NextResponse.redirect(new URL("/login", request.url));
     response.cookies.set("crm_session", "", { maxAge: 0, path: "/" });

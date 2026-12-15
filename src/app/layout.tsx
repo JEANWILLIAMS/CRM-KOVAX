@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./brand.css";
 import "./ui.css";
+import "./security.css";
 import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {

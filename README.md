@@ -58,6 +58,12 @@ Cuenta de GitHub, un VPS (Hostinger u otro) con **EasyPanel**, una cuenta de **Y
 - Escribe "quiero comprar": debe pedir cantidad y zona y dejar el lead como caliente.
 - Revisa estados `SENT/DELIVERED/READ/FAILED` en el chat y, si algo falla, `/api/diagnostics/delivery` (administradores).
 
+## Verificación en dos pasos
+
+Cada usuario puede activar Google Authenticator en **Configuración → Verificación en dos pasos**. Debe confirmar su contraseña, escanear el QR y escribir el código de seis dígitos. Solo entonces se activa el segundo factor; los códigos de recuperación aparecen una vez y deben guardarse fuera del CRM. Al terminar se requiere iniciar sesión de nuevo. Después, cada ingreso pide contraseña y un código temporal o de recuperación. Cinco intentos fallidos bloquean temporalmente el correo durante 15 minutos.
+
+La migración `023_mfa_login_security.sql` se aplica con las demás migraciones al arrancar. Mantén `AUTH_SECRET` estable y respaldado: también cifra los secretos del autenticador. Cambiarlo invalida sesiones y deja inaccesibles los secretos y códigos de recuperación existentes. El servidor de Dokploy debe protegerse por separado con Fail2ban para SSH y límites de tráfico en Traefik.
+
 ## Salir a producción
 Cuando todo funcione, quita o cambia `AI_TEST_PHONE` para que la IA atienda a todos. La respuesta `ACCEPTED` de YCloud no garantiza la entrega: confirma con los estados.
 
