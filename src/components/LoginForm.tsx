@@ -36,5 +36,3 @@ export default function LoginForm() {
     <button disabled={loading}>{loading ? "Verificando..." : mfaRequired ? "Verificar código" : "Ingresar"}</button>
   </form></main>;
 }
-
-\n
