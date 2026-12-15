@@ -68,5 +68,3 @@ export default function AppSidebar() {
     </nav>
   </>;
 }
-
-\n
