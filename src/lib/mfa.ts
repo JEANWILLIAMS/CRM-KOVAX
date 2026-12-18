@@ -66,7 +66,7 @@ export function decryptSecret(value: string) {
 }
 
 export function totpUri(email: string, secret: string) {
-  const issuer = "KOVAX CRM";
+  const issuer = "Colegio San Miguel Emprendedor";
   const query = new URLSearchParams({ secret, issuer, algorithm: "SHA1", digits: "6", period: "30" });
   return `otpauth://totp/${encodeURIComponent(`${issuer}:${email}`)}?${query}`;
 }

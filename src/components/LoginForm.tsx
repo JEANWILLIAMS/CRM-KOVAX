@@ -25,7 +25,7 @@ export default function LoginForm() {
   }
 
   return <main className="login-page"><form className="login-card" onSubmit={submit}>
-    <div className="login-brand-wrap"><img className="login-logo" src="/brand/kovax-logo.png" alt="KOVAX Consultores" /><strong className="login-brand">{BRAND.name}</strong></div>
+    <div className="login-brand-wrap"><img className="login-logo" src="/brand/san-miguel-wordmark.png" alt={BRAND.name} /><strong className="login-brand">{BRAND.name}</strong></div>
     <p>CRM · WHATSAPP</p><h1>{mfaRequired ? "Verifica tu identidad" : "Ingresa a tu bandeja"}</h1>
     {!mfaRequired ? <><label>Correo<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required /></label>
       <label>Contraseña<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required /></label></>

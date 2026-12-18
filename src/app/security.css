@@ -1,19 +1,25 @@
-/* Paleta oficial KOVAX: Manual de Marca, página 3. */
+/* Colegio San Miguel Emprendedor: colores del manual de marca, página 2. */
 :root{
-  --bg:#f7f6f1;--surface:#fff;--surface-2:#f2f1e9;--border:#dfdcce;--border-strong:#c9c6b9;
-  --text:#303b44;--text-2:#52616a;--text-3:#69767d;
-  --brand:#508563;--brand-strong:#39684b;--brand-soft:#e9f1eb;--brand-ink:#fff;
-  --nav-bg:#303b44;--nav-text:#f3f4ef;--nav-muted:#c5d0ce;--nav-hover:#40515a;--nav-active:#486356;
-  --ok:#39684b;--ok-soft:#e9f1eb;
-  --coral:#508563;--coral-deep:#39684b;--coral-soft:#e9f1eb;--sage:#303b44;--sage-dark:#303b44;
-  --cream:#f7f6f1;--line:#dfdcce;--ink:#303b44;--muted:#69767d;--canvas:#f7f6f1;--blue:#39684b;--navy:#303b44;
+  --bg:#f4f7fc;--surface:#fff;--surface-2:#edf3fc;--border:#d5e1f1;--border-strong:#b5c8e2;
+  --text:#142845;--text-2:#38506d;--text-3:#58708d;
+  --brand:#0043ab;--brand-strong:#00358a;--brand-soft:#e7f0ff;--brand-ink:#fff;
+  --nav-bg:#0043ab;--nav-text:#fff;--nav-muted:#dceaff;--nav-hover:#1659b8;--nav-active:#00358a;
+  --warn:#705c00;--warn-soft:#fff9c8;--danger:#c11011;--danger-soft:#fff0f0;--info:#006b9b;--info-soft:#e4f7ff;
+  --coral:#c11011;--coral-deep:#a30d0e;--coral-soft:#fff0f0;--sage:#0043ab;--sage-dark:#00358a;
+  --cream:#f4f7fc;--line:#d5e1f1;--ink:#142845;--muted:#58708d;--canvas:#f4f7fc;--blue:#0043ab;--navy:#00358a;
 }
 /* Marca y seguridad de la cuenta */
-.global-sidebar .nav-brand img{background:#508563;border-radius:8px}
-.global-sidebar .nav-brand img{width:38px;height:38px;object-fit:contain;flex:none}
-.mobile-brand img{width:28px;height:28px;object-fit:contain;border-radius:5px}
+.global-sidebar .nav-brand img{width:46px;height:46px;object-fit:contain;flex:none;background:#fff;border-radius:8px}
+.mobile-brand img{width:28px;height:28px;object-fit:contain;border-radius:5px;background:#fff}
+.global-sidebar .nav-brand b{font-size:13px;line-height:1.2}
+.global-sidebar .nav-section a.active{box-shadow:inset 3px 0 0 #ffed00}
+.global-sidebar .nav-section a.active .icon,.global-sidebar .nav-section a:hover .icon{color:#ffed00}
+.primary-button,.primary-link,.composer button,.login-card button,.knowledge-editor footer .save{color:#fff}
+.agent-hero{background:linear-gradient(135deg,#00358a,#0043ab)}
+.crm-workspace .bubble.outbound{background:#e7f0ff}
+.crm-workspace .bubble.outbound.by-ai{background:#e4f7ff}
 .login-brand-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
-.login-card .login-logo{width:220px;max-height:142px;object-fit:contain;margin:0 auto;border-radius:12px}
+.login-card .login-logo{width:min(100%,300px);max-height:142px;object-fit:contain;margin:0 auto;border-radius:0}
 .login-help{font-size:13px;line-height:1.5;color:var(--text-2);text-align:left}
 .login-card .login-back{display:block;width:auto;margin:12px auto 0;padding:4px;background:none;color:var(--brand-strong);font-size:13px}
 .mfa-settings{max-width:780px;margin-top:18px}

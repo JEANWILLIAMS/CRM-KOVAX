@@ -1,6 +1,6 @@
 /* Tema visual del CRM. Solo presentación: no contiene lógica.
    Cambia los colores en :root (--coral, --sage, --cream...) para adaptar el CRM a tu marca. */
-:root{--coral:#508563;--coral-deep:#39684b;--coral-soft:#e9f1eb;--sage:#303b44;--sage-dark:#303b44;--cream:#f7f6f1;--line:#dfdcce;--ink:#303b44;--muted:#69767d;--canvas:#f7f6f1;--paper:#fff;--blue:#39684b;--navy:#303b44;--green:#508563;--amber:#d98a2b}
+:root{--coral:#c11011;--coral-deep:#a30d0e;--coral-soft:#fff0f0;--sage:#0043ab;--sage-dark:#00358a;--cream:#f4f7fc;--line:#d5e1f1;--ink:#142845;--muted:#58708d;--canvas:#f4f7fc;--paper:#fff;--blue:#0043ab;--navy:#00358a;--green:#1f8a5b;--amber:#705c00}
 html,body{background:var(--canvas);color:var(--ink)}
 body{font-family:Poppins,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px}
 .module-head h1,.page-head h1,.login-card h1,.empty-module h1,.section-title h1,.whatsapp-overview-head h2,.knowledge-list h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;letter-spacing:-.01em;color:var(--sage-dark)}
@@ -25,20 +25,20 @@ body{font-family:Poppins,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",
 .brand strong{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:20px;color:var(--sage-dark)}
 .avatar{background:var(--coral);color:var(--sage-dark)}
 
-/* Botones primarios: coral con texto oscuro (contraste) */
-.primary-button,.primary-link,.composer button,.login-card button,.knowledge-editor footer .save{background:var(--coral);color:var(--sage-dark);font-weight:700}
-.primary-button:hover,.primary-link:hover,.composer button:hover,.login-card button:hover{background:#39684b}
+/* Botones primarios con contraste suficiente sobre rojo. */
+.primary-button,.primary-link,.composer button,.login-card button,.knowledge-editor footer .save{background:var(--coral);color:#fff;font-weight:700}
+.primary-button:hover,.primary-link:hover,.composer button:hover,.login-card button:hover{background:#00358a}
 .composer button:disabled{background:#eadccd;color:#9b8f82}
 .period-options button.active{background:var(--sage);color:var(--cream)}
 .crm-grid,.kpi,.panel,.module-kpis article,.table-panel,.settings-card,.settings-users{border-color:var(--line);box-shadow:0 6px 22px #52584e0d}
 .metric{border-radius:16px}
 .metric strong,.kpi strong{color:var(--sage-dark)}
 .metric-attention strong{color:var(--coral-deep)}
-.outbound{background:#e9f1eb}
+.outbound{background:#e7f0ff}
 .inbound{background:#fff}
 .filters button.active,.conversation.selected{background:var(--coral-soft);color:var(--coral-deep)}
 .unread-count{background:var(--coral-deep);color:#fff}
-.funnel-row i{background:linear-gradient(90deg,var(--coral),#a9c8b2)}
+.funnel-row i{background:linear-gradient(90deg,var(--coral),#06a2eb)}
 
 /* Ventana de 24 h */
 .win{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.01em}
@@ -48,7 +48,7 @@ body{font-family:Poppins,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",
 .chat-state .win{margin:0 10px 0 0}
 
 /* Login */
-.login-page{background:linear-gradient(160deg,var(--cream) 0%,#dfdcce 100%)}
+.login-page{background:linear-gradient(160deg,var(--cream) 0%,#d5e1f1 100%)}
 .login-card{border:1px solid var(--line);box-shadow:0 24px 60px #52584e22;text-align:center}
 .login-card form,.login-card label{text-align:left}
 .login-logo{display:block;width:170px;height:auto;margin:0 auto 10px}
@@ -71,7 +71,7 @@ body{font-family:Poppins,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",
 .camp-row b{text-align:right}.camp-row small{display:block;color:var(--muted)}
 .temp-row{display:grid;grid-template-columns:130px 40px 1fr;gap:10px;align-items:center;margin:11px 0;font-size:13px}
 .temp-row i{display:block;height:10px;border-radius:10px;background:var(--coral)}
-.temp-row.t-hot i{background:var(--coral-deep)}.temp-row.t-new i{background:#dfdcce}.temp-row.t-int i{background:#a9c8b2}
+.temp-row.t-hot i{background:var(--coral-deep)}.temp-row.t-new i{background:#d5e1f1}.temp-row.t-int i{background:#a9c8b2}
 .attend-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #f1e7dc;text-decoration:none;color:inherit}
 .attend-item:hover{background:#fffaf6}
 .attend-item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
